@@ -211,8 +211,8 @@ body {
 /* Hidden Mount Rushmore star until hovered */
 .rushmore-hotspot {
   position: absolute;
-  left: 38.5%;
-  top: 29.5%;
+  left: 43.5%;
+  top: 32.5%;
   width: 64px;
   height: 64px;
   transform: translate(-50%, -50%);
