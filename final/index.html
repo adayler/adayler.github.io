@@ -3,22 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mount Rushmore Hover Star</title>
+  <title>The New Seven Wonders of the World</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="map-container">
-    <!-- Replace src with your saved map image path or URL -->
-    <img src="map.jpg" alt="Map of the United States" />
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Locations and Map">
+      <div class="sidebar-header">
+        <button type="button" class="home-btn is-active" id="homeBtn">
+          Homescreen
+        </button>
+        <p class="sidebar-subtitle">Eight Wonders &amp; Landmarks</p>
+      </div>
 
-    <button
-      type="button"
-      class="rushmore-hotspot"
-      aria-label="Mount Rushmore"
-    >
-      <span class="label">Mount Rushmore</span>
-      <span class="star" aria-hidden="true">★</span>
-    </button>
+      <nav class="location-nav" aria-label="Eight Locations">
+        <button type="button" class="loc-btn" data-location="bucees">
+          1. Original Buc-ee's (Clute, TX)
+        </button>
+        <button type="button" class="loc-btn" data-location="olive-garden">
+          2. Olive Garden (Las Vegas, NV)
+        </button>
+        <button type="button" class="loc-btn" data-location="lazy-5">
+          3. Lazy 5 Ranch (NC)
+        </button>
+        <button type="button" class="loc-btn" data-location="strollos">
+          4. Strollo's Lighthouse (Long Branch, NJ)
+        </button>
+        <button type="button" class="loc-btn" data-location="rhode-island">
+          5. Rhode Island (Entire State)
+        </button>
+        <button type="button" class="loc-btn" data-location="bass-pro">
+          6. Bass Pro Pyramid (Memphis, TN)
+        </button>
+        <button type="button" class="loc-btn" data-location="pirates">
+          7. Pirates of the Caribbean (Disneyland, CA)
+        </button>
+        <button type="button" class="loc-btn" data-location="rushmore">
+          8. Mount Rushmore (SD)
+        </button>
+      </nav>
+
+      <!-- Map at the bottom of the sidebar (click to expand) -->
+      <div class="sidebar-map-box">
+        <button
+          type="button"
+          class="map-preview-btn"
+          id="openMapModalBtn"
+          aria-label="Click to make the map bigger"
+        >
+          <img src="map.jpg" alt="Map of The New Seven Wonders of the World" />
+          <span class="map-expand-hint">Click to enlarge map</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Homescreen View -->
+      <section class="view is-visible" id="homeView" aria-labelledby="mainTitle">
+        <header class="hero-header">
+          <h1 id="mainTitle">The New Seven Wonders of the World</h1>
+          <p class="hero-subtitle">
+            Explore all eight featured destinations using the sidebar buttons, or hover over
+            Mount Rushmore on the map to reveal its hidden star.
+          </p>
+        </header>
+
+        <div class="interactive-map-card">
+          <div class="map-stage">
+            <img src="map.jpg" alt="Interactive Map" />
+
+            <!-- Hidden star over Mount Rushmore until hovered -->
+            <button
+              type="button"
+              class="rushmore-hotspot"
+              id="rushmoreHotspot"
+              aria-label="Mount Rushmore"
+            >
+              <span class="rushmore-label">Mount Rushmore</span>
+              <span class="rushmore-star" aria-hidden="true">★</span>
+            </button>
+          </div>
+          <p class="map-caption">
+            Tip: Hover over Mount Rushmore in western South Dakota to reveal a star, or click
+            the map thumbnail at the bottom of the sidebar to view it larger.
+          </p>
+        </div>
+      </section>
+
+      <!-- Individual Location Detail View -->
+      <section class="view" id="detailView" aria-live="polite">
+        <button type="button" class="back-btn" id="backToHomeBtn">
+          ← Back to Homescreen
+        </button>
+
+        <article class="detail-card">
+          <span class="detail-badge" id="detailBadge">Location #1</span>
+          <h2 id="detailTitle">Location Title</h2>
+          <p class="detail-region" id="detailRegion">Region</p>
+          <p class="detail-description" id="detailDescription">Description</p>
+          <button type="button" class="enlarge-from-detail-btn" id="detailMapBtn">
+            View Full-Size Map
+          </button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Enlarged Map Modal -->
+  <div
+    class="map-modal"
+    id="mapModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="map-modal-backdrop" id="mapModalBackdrop"></div>
+    <div class="map-modal-content">
+      <div class="map-modal-header">
+        <h2 id="modalTitle">The New Seven Wonders of the World — Map</h2>
+        <button
+          type="button"
+          class="close-modal-btn"
+          id="closeMapModalBtn"
+          aria-label="Close enlarged map"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="map-modal-body">
+        <img src="map.jpg" alt="Enlarged Map of The New Seven Wonders of the World" />
+      </div>
+    </div>
   </div>
 
   <script src="script.js"></script>
