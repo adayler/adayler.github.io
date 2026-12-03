@@ -118,14 +118,19 @@ locButtons.forEach((btn) => {
   btn.addEventListener("click", () => showLocation(btn.dataset.location));
 });
 
-// Mount Rushmore hover star interaction
-rushmoreHotspot.addEventListener("mouseenter", () => {
-  rushmoreHotspot.classList.add("is-hovered");
-});
+// Mount Rushmore hover and focus interaction
+if (rushmoreHotspot) {
+  const showRushmoreStar = () => rushmoreHotspot.classList.add("is-hovered");
+  const hideRushmoreStar = () => rushmoreHotspot.classList.remove("is-hovered");
 
-rushmoreHotspot.addEventListener("mouseleave", () => {
-  rushmoreHotspot.classList.remove("is-hovered");
-});
+  rushmoreHotspot.addEventListener("pointerenter", showRushmoreStar);
+  rushmoreHotspot.addEventListener("pointerleave", hideRushmoreStar);
+  rushmoreHotspot.addEventListener("focusin", showRushmoreStar);
+  rushmoreHotspot.addEventListener("focusout", hideRushmoreStar);
+  rushmoreHotspot.addEventListener("click", () => {
+    rushmoreHotspot.classList.toggle("is-hovered");
+  });
+}
 
 // Enlarge map modal controls
 openMapModalBtn.addEventListener("click", openMapModal);
